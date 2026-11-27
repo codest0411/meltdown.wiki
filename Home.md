@@ -1,10 +1,32 @@
-# ☢️ Welcome to the MELTDOWN Wiki
+# ☢️ Welcome to the MELTDOWN Wiki (`v4.0.0`)
 
 **MELTDOWN** (`meltdown-terminal`) is a stressful, fast-typing survival game that runs entirely in your terminal. You are the last operator on a failing space station—clear incoming alarms before their timers expire, manage your **Stress** and **Hull** meters, survive **3 Boss Fights**, and climb the **Endless Dread** leaderboard.
 
 - **PyPI:** https://pypi.org/project/meltdown-terminal/
 - **GitHub:** https://github.com/codest0411/meltdown
-- **Current Version:** `v2.3.0`
+- **Current Version:** `v4.0.0`
+
+---
+
+## 📸 Visual Preview Gallery
+
+<div align="center">
+
+| Main Menu | 2-Column Reactor Cockpit |
+|---|---|
+| <img src="https://raw.githubusercontent.com/codest0411/meltdown/main/assets/main_menu.png" alt="MELTDOWN Main Menu" width="400"> | <img src="https://raw.githubusercontent.com/codest0411/meltdown/main/assets/gameplay.png" alt="MELTDOWN Gameplay Cockpit" width="400"> |
+| **Boss Fight** | **Station Commendations** |
+| <img src="https://raw.githubusercontent.com/codest0411/meltdown/main/assets/boss_fight.png" alt="MELTDOWN Boss Fight" width="400"> | <img src="https://raw.githubusercontent.com/codest0411/meltdown/main/assets/achievements.png" alt="MELTDOWN Achievements" width="400"> |
+| **Sector Navigation** | **Field Manual (20 Alarms)** |
+| <img src="https://raw.githubusercontent.com/codest0411/meltdown/main/assets/sector_map.png" alt="MELTDOWN Sector Navigation" width="400"> | <img src="https://raw.githubusercontent.com/codest0411/meltdown/main/assets/field_manual.png" alt="MELTDOWN Field Manual" width="400"> |
+| **Replay Theater** | **Orbital Leaderboard** |
+| <img src="https://raw.githubusercontent.com/codest0411/meltdown/main/assets/replay_theater.png" alt="MELTDOWN Replay Theater" width="400"> | <img src="https://raw.githubusercontent.com/codest0411/meltdown/main/assets/leaderboard.png" alt="MELTDOWN Leaderboard" width="400"> |
+| **Lifetime Telemetry** | **System Settings** |
+| <img src="https://raw.githubusercontent.com/codest0411/meltdown/main/assets/statistics.png" alt="MELTDOWN Statistics" width="400"> | <img src="https://raw.githubusercontent.com/codest0411/meltdown/main/assets/settings.png" alt="MELTDOWN Settings" width="400"> |
+| **Mission Debrief** | **CRT Hazard Box Game Over** |
+| <img src="https://raw.githubusercontent.com/codest0411/meltdown/main/assets/mission_debrief.png" alt="MELTDOWN Mission Debrief" width="400"> | <img src="https://raw.githubusercontent.com/codest0411/meltdown/main/assets/game_over.png" alt="MELTDOWN Game Over" width="400"> |
+
+</div>
 
 ---
 
@@ -27,12 +49,14 @@ meltdown
 python -m meltdown
 ```
 
-> **Windows Note:** `windows-curses` is installed automatically. If `meltdown.exe` is blocked by Windows Application Control or `Scripts/` is not on `PATH`, run `python -m meltdown` (or add `function meltdown { python -m meltdown @args }` to your PowerShell `$PROFILE`).
+> **Windows Note:** `windows-curses` is installed automatically. If `meltdown.exe` is blocked by Windows Application Control, run `meltdown setup-shell` (or `python -m meltdown`).
 
-### CLI Flags
+### CLI Commands & Flags
 | Command | Action |
 |---|---|
 | `meltdown` | Launch the game |
+| `meltdown --record [PATH]` | Export an animated SVG replay on exit |
+| `meltdown setup-shell` | Configure PowerShell `$PROFILE` function for `meltdown` |
 | `meltdown --help` | Show controls, save path, and troubleshooting |
 | `meltdown --version` | Show installed package version |
 
@@ -52,7 +76,7 @@ python -m meltdown
 
 ---
 
-## 🧠 All 10 Alarm Types
+## 🧠 All 20 Alarm Types
 
 Answers are **case-insensitive** and can be submitted in **any order**.
 
@@ -66,99 +90,51 @@ Answers are **case-insensitive** and can be submitted in **any order**.
 | `SEQUENCE` | Find the next number in the arithmetic pattern | `4, 7, 10, 13, ?` → `16` |
 | `BINARY` | Convert binary to decimal | `10110` → `22` |
 | `MORSE` | Decode the Morse code word | `.-  .-.  -.-.` → `arc` |
-| `DECODE` | Identify the word from two differently-corrupted versions | `R#CT$R \| R$@CT#R` → `reactor` |
+| `DECODE` | Identify the word from two corrupted versions | `R#CT$R \| R$@CT#R` → `reactor` |
 | `SEQ LOCK` | Remember the `U/D/L/R` sequence before it hides | `UDLRU` → `udlru` |
-
-> Words, math operands, sequence steps, binary bit-lengths, and memory lengths **scale up in difficulty** as you reach higher levels, and recent prompts are tracked so they don't repeat across rounds.
-
----
-
-## 📈 Levels, Bosses & Endless Mode
-
-| Stage | Name | New Mechanics |
-|---|---|---|
-| Level 1 | **Boot Sequence** | `TYPE` |
-| Level 2 | **Coolant Leak** | + `REVERSE` (+ Story Choice) |
-| Level 3 | **Pressure Spike** | + `SOLVE`, `SEQUENCE` |
-| **Boss 1** | **THE SENTINEL** | 3 phases, 2 boss codes/phase, distraction alarms |
-| Level 4 | **Solar Flare** | + `UNSCRAMBLE`, `BINARY`, **Display Glitches** (+ Story Choice) |
-| Level 5 | **Blackout** | + `MEMORIZE`, `MORSE` |
-| **Boss 2** | **THE GUARDIAN** | 4 phases, periodic **Stress Attacks** |
-| Level 6 | **Core Breach** | + `DECODE`, **Alarm Surges** (up to 3 at once) (+ Story Choice) |
-| Level 7 | **Total Meltdown** | All 10 alarm types at maximum speed |
-| **Boss 3** | **THE CORE** | 5 phases, 3 boss codes/phase, stress attacks |
-| ∞ | **Endless Dread 1..∞** | Continuous scaling until hull reaches `0%` or stress reaches `100%` |
+| `HEX/OCTAL` | Convert hexadecimal (`0x..`) or octal (`0o..`) to decimal | `0x2F` → `47` |
+| `LOGIC GATE` | Evaluate boolean gate (`0` or `1`) | `1 XOR 0` → `1` |
+| `PING/PORT` | Type the target port shown in the log | `ERR@CORE::PORT:8080` → `8080` |
+| `TYPO HUNT` | Type the misspelled word in the pair | `ORBIT \| ORBXT` → `orbxt` |
+| `VENT MASH` | Submit the short key 3 times to vent | `VENT (3 left)` → `vent` (×3) |
+| `REGEX` | Type any string matching the pattern | `MATCH ^[a-z]{2}[0-9]{2}$` → `ab12` |
+| `SYMBOL` | Map symbols (`1:^ 2:* 3:# 4:@`) to digits | `^ * # ^` → `1231` |
+| `CHECKSUM` | Sum all digits of the packet ID | `PKT-4819 (SUM)` → `22` |
+| `CIPHER +1` | Decode Caesar +1 shifted word (-1 each letter) | `BQQMF` → `apple` |
+| `DUAL-LOCK` | Clear Stage 1 word, then Stage 2 word | `CORE` → `WARP` |
 
 ---
 
-## 🔋 Power-Ups
+## 📈 Levels, Hazards, Perks & Bosses
 
-Power-ups spawn randomly with a cyan `[PWR ]` badge. Type the keyword to activate:
-
-| Power-Up | Keyword | Effect |
-|---|---|---|
-| Freeze | `freeze` | Freezes all alarm timers and stress buildup for **5 seconds** |
-| Repair | `repair` | Restores **+20% Hull** integrity |
-| Calm | `calm` | Reduces **-30% Stress** |
-| Clear | `clear` | Clears all active normal alarms (counts toward level quota) |
+- **7 Handcrafted Levels + Endless Dread:** Escalating spawn rates, timers, display glitches, and alarm surges.
+- **Station Hazards (Level 3+):** `Overheat` (occasional dropped keystrokes), `EMP Flicker` (hidden alarm labels), `Radiation Leak` (hull drain until `PURGE`), and `Low Oxygen` (faster stress until `OXYGEN`).
+- **Reactor Bay Upgrade Draft (Perks):** Draft 1 of 3 permanent upgrades (`Auto-Coolant`, `Reinforced Bulkhead`, `Buffer Shield`, `Quick Fingers`, `Power-up Magnet`).
+- **Sector Navigation:** Choose between `CRYO BAY` (`0.75x` stress), `REACTOR SPINE` (`+35%` score), and `CARGO LOCK` (`+15%` hull) between levels.
+- **3 Boss Fights:** *The Sentinel*, *The Guardian*, and *The Core* (also playable back-to-back in **Boss Rush**).
 
 ---
 
-## ⚙️ Difficulty Modes
+## 👥 Game Modes & Challenges
 
-| Preset | Spawn Speed | Timer Length | Stress Rate | Hull Damage / Miss | Power-Up Rate |
-|---|---|---|---|---|---|
-| **Casual** | 50% slower | +40% more time | 40% slower | 10% | High (15%) |
-| **Operator** | Normal | Normal | Normal | 15% | Normal (8%) |
-| **Nightmare** | 30% faster | -25% less time | +40% faster | 20% | Rare (4%) |
-
----
-
-## 👥 Game Modes
-
-- **Solo:** Classic single-operator survival through all 7 levels, 3 bosses, and Endless Mode.
-- **Co-op (2 Players):** Shared screen, hull, and stress. Press `Tab` to switch between `P1` and `P2`, each with their own input buffer, combo, and score counter.
-- **Versus (2 Players):** Both players play the same 7 levels using the **same random seed**, then compare final scores.
-- **Daily Challenge:** A global date-seeded 5-level gauntlet (`Operator` difficulty) with its own daily high-score record.
+- **Solo:** Standard 7 levels, 3 bosses, and Endless Mode (with optional **Mutators**: *Glass Cannon*, *Blindfold*, *Turbo*).
+- **Co-op (2 Players):** Shared terminal; `Tab` switches between `P1` and `P2`.
+- **Versus & LAN / Room-Code Versus:** Play the same seed locally or across a network using an IP or shared Room Code (`ALPHA1`).
+- **Boss Rush / Practice / Custom Sandbox:** Fight all 3 bosses back-to-back, drill any single alarm type, or share `SBX-...` Sandbox config codes.
+- **Daily & Weekly Challenges:** Global date-seeded Daily run and ISO-week seeded Weekly Mutator run.
+- **Replay Theater & Ghost Racing:** Watch saved runs at `1x`/`2x`/`4x`, race your personal-best Ghost bar live, and export animated SVG replays.
 
 ---
 
-## 🎖️ Achievements (19 Commendations)
+## 🧩 Custom Word Packs & Plugins
 
-| Achievement | Requirement |
-|---|---|
-| **First Clear** | Clear your first level |
-| **No Mistakes** | Clear a level with zero wrong answers |
-| **Perfect Level** | Clear a level without taking hull damage |
-| **Speed Solver** | Answer an alarm in under 1 second |
-| **Combo x5 / x10 / x20** | Reach combos of 5, 10, or 20 |
-| **Halfway There** | Reach Level 5 |
-| **Total Meltdown** | Survive to Level 7 |
-| **Endless Survivor** | Enter Endless Mode |
-| **Endless Warrior** | Survive 5 Endless rounds |
-| **Boss Slayer** | Defeat any boss |
-| **Core Crusher** | Defeat all 3 bosses |
-| **Daily Driver** | Complete a Daily Challenge |
-| **Power Player** | Collect 10 power-ups in one run |
-| **High Scorer / Score Legend** | Reach 5,000 or 10,000 points |
-| **Nightmare Fuel** | Clear Level 1 on Nightmare difficulty |
-| **Polyglot** | Answer all 10 alarm types in one run |
-
----
-
-## ♿ Accessibility & Settings
-
-Toggle anytime from **Settings** (or the `Esc` Pause Menu):
-- **Sound Effects:** Terminal beep alerts on wrong answers, expiries, surges, and boss phases
-- **Reduced Flashing:** Disables panic title flashing and display glitch corruption
-- **Show Timer Numbers:** Displays numeric seconds remaining beside every bar
-- **Colorblind Mode:** Adds `+` (safe), `~` (warning), and `!` (critical) prefixes
-- **Large UI:** Adds extra spacing between alarm cards and reduces max simultaneous alarms by 1
+- **Custom Word Packs:** Add one word per line to `~/.meltdown/words.txt` and toggle **Custom Word Pack** in Settings.
+- **Custom Alarm Plugins:** Drop a `.py` file into `~/.meltdown/plugins/` exporting `register_alarms()` returning `{kind: (label, generator_fn)}`.
 
 ---
 
 ## 💾 Save Data & Troubleshooting
 
-- **Save Location:** `~/.meltdown/data.json` (stores Top-10 leaderboard, daily best, 19 achievements, settings, lifetime stats, and mid-run auto-save).
-- **Custom Save Directory:** Set the `MELTDOWN_DATA_DIR` environment variable to store save data in a custom path.
+- **Save Location:** `~/.meltdown/data.json` (override with `MELTDOWN_DATA_DIR`).
+- **Replays & Run Cards:** `~/.meltdown/replays/last_run.json`, `~/.meltdown/last_run_card.md`, and `~/.meltdown/last_run.svg`.
 - **Terminal Too Small:** Resize your terminal window to at least **80 × 24** (use **96 × 22+** for the 2-column Reactor Telemetry cockpit).
